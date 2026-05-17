@@ -1,10 +1,10 @@
-# Run Appium Pytest Tests with HyperExecute on TestMu AI (Formerly LambdaTest)
+# Run Appium Pytest Tests on HyperExecute with TestMu AI (Formerly LambdaTest)
 
 <p align="center">
   <a href="https://www.testmuai.com/"><img src="https://img.shields.io/badge/MADE%20BY%20TestMu%20AI-000000.svg?style=for-the-badge&labelColor=000" alt="Made by TestMu AI"></a>
+  <a href="https://pypi.org/project/pytest/"><img src="https://img.shields.io/pypi/v/pytest.svg?style=for-the-badge&labelColor=000000" alt="pytest version"></a>
   <a href="https://community.testmuai.com/"><img src="https://img.shields.io/badge/Join%20the%20community-blueviolet.svg?style=for-the-badge&labelColor=000000" alt="Community"></a>
 </p>
-
 
 ## Getting Started
 
@@ -13,57 +13,47 @@
 With TestMu AI (Formerly LambdaTest), you can run Appium Python Pytest mobile automation tests on HyperExecute across real devices.
 
 - [Sign up on TestMu AI](https://www.testmuai.com/register/) (Formerly LambdaTest).
-- Follow the [TestMu AI Documentation](https://www.testmuai.com/support/docs/) for the full setup walkthrough.
+- Follow the [TestMu AI documentation](https://www.testmuai.com/support/docs/) (Formerly LambdaTest) for the full setup walkthrough.
 
+### Prerequisites
 
-# Pre-requisites
+Before using HyperExecute, download the HyperExecute CLI binary corresponding to your host OS. Along with it, export the environment variables `LT_USERNAME` and `LT_ACCESS_KEY` available from your TestMu AI (Formerly LambdaTest) profile page.
 
-Before using HyperExecute, you have to download HyperExecute CLI corresponding to the host OS. Along with it, you also need to export the environment variables *LT_USERNAME* and *LT_ACCESS_KEY* that are available in your TestMu AI (Formerly LambdaTest) profile page.
+**Download HyperExecute CLI**
 
-## Download HyperExecute CLI
-
-HyperExecute CLI is the CLI for interacting and running the tests on the HyperExecute Grid. The CLI provides a host of other useful features that accelerate test execution. In order to trigger tests using the CLI, you need to download the HyperExecute CLI binary corresponding to the platform (or OS) from where the tests are triggered:
-
-Also, it is recommended to download the binary in the project's parent directory. Shown below is the location from where you can download the HyperExecute CLI binary:
+Download the HyperExecute CLI binary for your platform (recommended: place it in the project's parent directory):
 
 * Mac: https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
 * Linux: https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute
 * Windows: https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe
 
-## Configure Environment Variables
+### Setup
 
-Before the tests are run, please set the environment variables LT_USERNAME & LT_ACCESS_KEY from the terminal. The account details are available on your TestMu AI (Formerly LambdaTest) profile page.
+Set your credentials as environment variables.
 
-For macOS:
+**macOS / Linux:**
 
 ```bash
-export LT_USERNAME=LT_USERNAME
-export LT_ACCESS_KEY=LT_ACCESS_KEY
+export LT_USERNAME="YOUR_USERNAME"
+export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 ```
 
-For Linux:
+**Windows:**
 
 ```bash
-export LT_USERNAME=LT_USERNAME
-export LT_ACCESS_KEY=LT_ACCESS_KEY
-```
-
-For Windows:
-
-```bash
-set LT_USERNAME=LT_USERNAME
-set LT_ACCESS_KEY=LT_ACCESS_KEY
+set LT_USERNAME="YOUR_USERNAME"
+set LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 ```
 
 ## Auto-Split Execution with Pytest
 
-Auto-split execution mechanism lets you run tests at predefined concurrency and distribute the tests over the available infrastructure. Concurrency can be achieved at different levels - file, module, test suite, test, scenario, etc.
+Auto-split execution lets you run tests at predefined concurrency and distribute tests over the available infrastructure. Concurrency can be achieved at different levels — file, module, test suite, test, scenario, etc.
 
-For more information about auto-split execution, check out the [TestMu AI Documentation](https://www.testmuai.com/support/docs/)
+For more information about auto-split execution, check out the [TestMu AI documentation](https://www.testmuai.com/support/docs/).
 
 ### Core
 
-Auto-split YAML file in the repo contains the following configuration:
+The auto-split YAML file in the repo contains the following configuration:
 
 ```yaml
 globalTimeout: 150
@@ -71,9 +61,9 @@ testSuiteTimeout: 150
 testSuiteStep: 150
 ```
 
-Global timeout, testSuite timeout, and testSuite timeout are set to 150 minutes.
+Global timeout, testSuite timeout, and testSuite step timeout are set to 150 minutes.
 
-The *runson* key determines the platform (or operating system) on which the tests are executed. Here we have set the target OS as Windows.
+The `runson` key determines the platform on which the tests are executed.
 
 ```yaml
 runson: linux
@@ -85,7 +75,7 @@ Auto-split is set to true in the YAML file.
  autosplit: true
 ```
 
-*retryOnFailure* is set to true, instructing HyperExecute to retry failed command(s). The retry operation is carried out till the number of retries mentioned in *maxRetries* are exhausted or the command execution results in a *Pass*. In addition, the concurrency (i.e. number of parallel sessions) is set to 4.
+`retryOnFailure` is set to true, instructing HyperExecute to retry failed commands. The retry runs until the number of retries in `maxRetries` are exhausted or the command results in a pass. Concurrency is set to 2.
 
 ```yaml
 retryOnFailure: true
@@ -93,14 +83,14 @@ maxRetries: 2
 concurrency: 2
 ```
 
-Steps (or commands) that must run before the test execution are listed in the *pre* run step.
+Steps that must run before test execution are listed in the `pre` run step.
 
 ```yaml
 pre:
   - pip3 install -r requirements.txt
 ```
 
-The *testDiscovery* directive contains the command that gives details of the mode of execution, along with detailing the command that is used for test execution. Here, we are fetching the list of class names that would be further passed in the *testRunnerCommand*
+The `testDiscovery` directive contains the command that gives details of the mode of execution and the command used for test execution. Here, the list of class names is fetched and passed in the `testRunnerCommand`.
 
 ```yaml
 testDiscovery:
@@ -109,25 +99,42 @@ testDiscovery:
   command: grep -nri 'class' tests -ir --include=\*.py | sed 's/:.*//)'
 ```
 
-The *testRunnerCommand* contains the command that is used for triggering the test. The output fetched from the *testDiscoverer* command acts as an input to the *testRunner* command.
+The `testRunnerCommand` contains the command used for triggering the test. The output from `testDiscovery` acts as input to the test runner.
 
 ```yaml
 testRunnerCommand: python3 -m pytest
 ```
 
+### Run tests
 
-### Test Execution
-
-The CLI option *--config* is used for providing the custom HyperExecute YAML file (i.e. *--config hyperExecute_autosplit.yaml*
-
-#### Execute tests using Autosplit mechanism.
-
-Run the following command on the terminal to trigger Pytest tests on the mobile devices.
+Run the following command on the terminal to trigger Pytest tests on mobile devices using the auto-split mechanism.
 
 ```bash
 ./hyperexecute --config hyperExecute_autosplit.yaml
-
 ```
+
+View results on your TestMu AI dashboard.
+
+## Contributions
+
+Contributions are welcome. Open an issue to discuss your idea before submitting a pull request. When reporting bugs, include your Python version, OS, and pytest version.
+
+## TestMu AI (Formerly LambdaTest) Community
+
+Connect with testers and developers in the [TestMu AI Community](https://community.testmuai.com/). Ask questions, share what you are building, and discuss best practices in test automation and DevOps.
+
+## TestMu AI (Formerly LambdaTest) Certifications
+
+Earn free [TestMu AI Certifications](https://www.testmuai.com/certifications/) for testers, developers, and QA engineers. Validate your skills in Selenium, Cypress, Playwright, Appium, Espresso and more. Industry-recognized, shareable on LinkedIn, and built by practitioners, not marketers.
+
+## Learning Resources by TestMu AI (Formerly LambdaTest)
+
+Learn modern testing through tutorials, guides, videos, and weekly updates:
+
+* [TestMu AI Blog](https://www.testmuai.com/blog/)
+* [TestMu AI Learning Hub](https://www.testmuai.com/learning-hub/)
+* [TestMu AI on YouTube](https://www.youtube.com/@TestMuAI)
+* [TestMu AI Newsletter](https://www.testmuai.com/newsletter/)
 
 ## LambdaTest is Now TestMu AI
 
@@ -135,7 +142,7 @@ On **January 12, 2026**, [LambdaTest evolved to TestMu AI](https://www.testmuai.
 
 Same team. Same infrastructure. Same customer accounts. All existing LambdaTest logins, scripts, capabilities, and integrations continue to work without change.
 
-ð Find the new home for [LambdaTest](https://www.testmuai.com).
+👉 Find the new home for [LambdaTest](https://www.testmuai.com).
 
 ### How LambdaTest Evolved into TestMu AI
 
